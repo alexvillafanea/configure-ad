@@ -39,7 +39,7 @@ When it finishes deploying, open the VM and go to <b>Networking → Network inte
 To confirm, I logged into the Domain Controller and ran <code>ipconfig /all</code>. The screenshot shows host name <b>ActiveDirectory</b>, primary DNS suffix <b>alexsdomain.com</b>, and IPv4 address <b>10.0.0.4</b>.
 </p>
 <p>
-<img src="images/02-dc-ipconfig.png" height="80%" width="80%" alt="ipconfig /all on the Domain Controller showing IP 10.0.0.4"/>
+<img src="images/ss3.png.png" height="80%" width="80%" alt="ipconfig /all on the Domain Controller showing IP 10.0.0.4"/>
 </p>
 <br />
 
@@ -51,7 +51,7 @@ Create a second VM named <b>client-1</b> using a <b>Windows 10</b> image. Use th
 The Virtual machines page in the screenshot shows both <b>ActiveDirectoryTest</b> and <b>client-1</b> in the ActiveDirectory resource group in East US. When I'm not using them, I stop them (Status: <b>Stopped (deallocated)</b>) so they don't run up Azure charges.
 </p>
 <p>
-<img src="images/01-azure-vms.png" height="80%" width="80%" alt="Azure Virtual machines list showing ActiveDirectoryTest and client-1"/>
+<img src="images/ss2.png" height="80%" width="80%" alt="Azure Virtual machines list showing ActiveDirectoryTest and client-1"/>
 </p>
 <br />
 
@@ -63,7 +63,7 @@ Connect to client-1 with Remote Desktop and run <code>ping 10.0.0.4 -t</code> in
 The screenshot shows <b>Domain Profile is Active – Windows Defender Firewall is off</b>, while the Private and Public profiles stay on. That only opens up traffic inside the domain. In a real company you'd create specific allow rules instead of turning the profile off. This is a lab shortcut.
 </p>
 <p>
-<img src="images/03-firewall.png" height="80%" width="80%" alt="Windows Defender Firewall with Domain Profile turned off"/>
+<img src="images/ss5.png" height="80%" width="80%" alt="Windows Defender Firewall with Domain Profile turned off"/>
 </p>
 <br />
 
@@ -75,7 +75,7 @@ On the Domain Controller, open <b>Server Manager → Manage → Add Roles and Fe
 To verify, open <b>Server Manager → Tools → Active Directory Users and Computers</b>, expand <b>alexsdomain.com</b>, and click <b>Domain Controllers</b>. The screenshot shows the server listed with DC Type <b>GC</b> (Global Catalog) in <b>Default-First-Site-Name</b>, which confirms it was promoted to a domain controller.
 </p>
 <p>
-<img src="images/04-domain-controllers.png" height="80%" width="80%" alt="Domain Controllers OU showing the server as a Global Catalog"/>
+<img src="images/ss4.png" height="80%" width="80%" alt="Domain Controllers OU showing the server as a Global Catalog"/>
 </p>
 <br />
 
@@ -117,7 +117,7 @@ On the Domain Controller, open <b>PowerShell ISE as Administrator</b>, paste in 
 The screenshot shows the <b>_EMPLOYEES</b> OU in Active Directory Users and Computers filled with the accounts the script created, such as <b>bab.tan</b>, <b>baba.veke</b> and <b>bac.guno</b>. Each one is a <b>User</b> object that can log into any domain-joined computer.
 </p>
 <p>
-<img src="images/05-employees.png" height="80%" width="80%" alt="_EMPLOYEES OU filled with users created by the PowerShell script"/>
+<img src="images/users.png" height="80%" width="80%" alt="_EMPLOYEES OU filled with users created by the PowerShell script"/>
 </p>
 <br />
 
