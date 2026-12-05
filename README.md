@@ -39,7 +39,7 @@ When it finishes deploying, open the VM and go to <b>Networking → Network inte
 To confirm, I logged into the Domain Controller and ran <code>ipconfig /all</code>. The screenshot shows host name <b>ActiveDirectory</b>, primary DNS suffix <b>alexsdomain.com</b>, and IPv4 address <b>10.0.0.4</b>.
 </p>
 <p>
-<img src="images/ss3.png.png" height="80%" width="80%" alt="ipconfig /all on the Domain Controller showing IP 10.0.0.4"/>
+<img src="images/ss3.png" height="80%" width="80%" alt="ipconfig /all on the Domain Controller showing IP 10.0.0.4"/>
 </p>
 <br />
 
