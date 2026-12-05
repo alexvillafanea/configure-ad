@@ -3,37 +3,28 @@
 </p>
 
 <h1>On-premises Active Directory Deployed in the Cloud (Azure)</h1>
-This walkthrough shows how I built an on-premises style Active Directory environment inside Azure virtual machines. I set up a Windows Server domain controller for <b>alexsdomain.com</b>, joined a Windows 10 client to the domain, organized it with Organizational Units, created users with PowerShell, and used security groups to control access to a shared folder.
+This walkthrough shows how I built an on-premises style Active Directory environment inside Azure virtual machines. I set up a Windows Server domain controller for <b>alexsdomain.com</b>, joined a Windows 10 client to the domain, organized it with Organizational Units, created users with PowerShell, and used security groups to control access to a shared folder.<br />
 
 <h2>Environments and Technologies Used</h2>
 
-Microsoft Azure (Virtual Machines/Compute, Virtual Networks)
-
-Remote Desktop (QuickRemote RDP on macOS)
-
-Active Directory Domain Services (AD DS)
-
-DNS
-
-PowerShell
+- Microsoft Azure (Virtual Machines/Compute, Virtual Networks)
+- Remote Desktop (QuickRemote RDP on macOS)
+- Active Directory Domain Services (AD DS)
+- DNS
+- PowerShell
 
 <h2>Operating Systems Used </h2>
 
-Windows Server 2022 (Domain Controller)
-
-Windows 10 (client-1)
+- Windows Server 2022 (Domain Controller)
+- Windows 10 (client-1)
 
 <h2>High-Level Deployment and Configuration Steps</h2>
 
-Create the Domain Controller and client-1 virtual machines in the same Azure Virtual Network
-
-Give the Domain Controller a static private IP and allow ping through its firewall
-
-Install Active Directory Domain Services and promote the server to a domain controller for alexsdomain.com
-
-Point client-1's DNS to the Domain Controller and join it to the domain
-
-Create Organizational Units, users and security groups, and move client-1 into the _CLIENTS OU
+- Create the Domain Controller and client-1 virtual machines in the same Azure Virtual Network
+- Give the Domain Controller a static private IP and allow ping through its firewall
+- Install Active Directory Domain Services and promote the server to a domain controller for alexsdomain.com
+- Point client-1's DNS to the Domain Controller and join it to the domain
+- Create Organizational Units, users and security groups, and move client-1 into the _CLIENTS OU
 
 <h2>Deployment and Configuration Steps</h2>
 
@@ -50,7 +41,7 @@ To confirm, I logged into the Domain Controller and ran <code>ipconfig /all</cod
 <p>
 <img src="images/02-dc-ipconfig.png" height="80%" width="80%" alt="ipconfig /all on the Domain Controller showing IP 10.0.0.4"/>
 </p>
-
+<br />
 
 <h3>Step 2: Create the client-1 VM</h3>
 <p>
@@ -62,7 +53,7 @@ The Virtual machines page in the screenshot shows both <b>ActiveDirectoryTest</b
 <p>
 <img src="images/01-azure-vms.png" height="80%" width="80%" alt="Azure Virtual machines list showing ActiveDirectoryTest and client-1"/>
 </p>
-
+<br />
 
 <h3>Step 3: Test connectivity between the two VMs</h3>
 <p>
@@ -74,7 +65,7 @@ The screenshot shows <b>Domain Profile is Active – Windows Defender Firewall i
 <p>
 <img src="images/03-firewall.png" height="80%" width="80%" alt="Windows Defender Firewall with Domain Profile turned off"/>
 </p>
-
+<br />
 
 <h3>Step 4: Install Active Directory and create the domain</h3>
 <p>
@@ -86,7 +77,7 @@ To verify, open <b>Server Manager → Tools → Active Directory Users and Compu
 <p>
 <img src="images/04-domain-controllers.png" height="80%" width="80%" alt="Domain Controllers OU showing the server as a Global Catalog"/>
 </p>
-
+<br />
 
 <h3>Step 5: Point client-1's DNS to the Domain Controller and join the domain</h3>
 <p>
@@ -101,7 +92,7 @@ To join the domain, right-click <b>Start → System → Rename this PC (advanced
 <p>
 <img src="images/ssrtyw.png" height="80%" width="80%" alt="ipconfig and nslookup on client-1 showing DNS pointed to the Domain Controller"/>
 </p>
-
+<br />
 
 <h3>Step 6: Create Organizational Units and move client-1 into _CLIENTS</h3>
 <p>
@@ -113,7 +104,7 @@ Next, open the <b>Computers</b> folder, where client-1 lands after joining the d
 <p>
 <img src="images/srly.png" height="80%" width="80%" alt="Active Directory Users and Computers showing client-1 in the _CLIENTS OU"/>
 </p>
-
+<br />
 
 <h3>Step 7: Create users with PowerShell and allow them to log in</h3>
 <p>
@@ -122,7 +113,13 @@ On client-1, go to <b>System → Remote Desktop → Select users that can remote
 <p>
 On the Domain Controller, open <b>PowerShell ISE as Administrator</b>, paste in a script that creates user accounts, and click <b>Run</b>. The script fills the <b>_EMPLOYEES</b> OU with new users. To test, I logged into client-1 as one of the generated users, <b>bab.tan</b> (you can see that login in the Step 5 screenshot, at the <code>C:\Users\bab.tan</code> prompt).
 </p>
-
+<p>
+The screenshot shows the <b>_EMPLOYEES</b> OU in Active Directory Users and Computers filled with the accounts the script created, such as <b>bab.tan</b>, <b>baba.veke</b> and <b>bac.guno</b>. Each one is a <b>User</b> object that can log into any domain-joined computer.
+</p>
+<p>
+<img src="images/05-employees.png" height="80%" width="80%" alt="_EMPLOYEES OU filled with users created by the PowerShell script"/>
+</p>
+<br />
 
 <h3>Step 8: Create a security group to control access</h3>
 <p>
@@ -134,20 +131,16 @@ I then made a shared <b>accounting</b> folder on the Domain Controller. In the f
 <p>
 <img src="images/ssppl.png" height="80%" width="80%" alt="ACCOUNTANTS security group in the _Groups OU"/>
 </p>
-
+<br />
 
 <h2>Problems I Ran Into</h2>
 
-<b>Ping timed out from client-1 to the Domain Controller.</b> The Windows firewall on the Domain Controller blocked the traffic. I turned off the Domain Profile firewall (Step 3).
-
-<b>Access denied on the accounting folder.</b> The user wasn't in the ACCOUNTANTS group yet. After I added them, they had to log off and back on for the new permissions to take effect.
+- <b>Ping timed out from client-1 to the Domain Controller.</b> The Windows firewall on the Domain Controller blocked the traffic. I turned off the Domain Profile firewall (Step 3).
+- <b>Access denied on the accounting folder.</b> The user wasn't in the ACCOUNTANTS group yet. After I added them, they had to log off and back on for the new permissions to take effect.
 
 <h2>What I Learned</h2>
 
-How a domain controller, DNS and a client machine work together
-
-Why the client's DNS has to point to the domain controller before it can join a domain
-
-How OUs keep users, computers and groups organized
-
-How security groups make access control easier to manage than setting permissions for each user
+- How a domain controller, DNS and a client machine work together
+- Why the client's DNS has to point to the domain controller before it can join a domain
+- How OUs keep users, computers and groups organized
+- How security groups make access control easier to manage than setting permissions for each user
